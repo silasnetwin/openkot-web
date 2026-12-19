@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>openKot – Terminal‑Coding‑Companion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>openKot</h1>
+            <p>Dein extrem präziser Coding‑Agent im Terminal.</p>
+            <div class="install-section">
+                <div class="install-command">
+                    <code id="ps-cmd">powershell -Command "iwr https://raw.githubusercontent.com/silasnetwin/OpenKot/main/install.ps1 -OutFile install.ps1; ./install.ps1"</code>
+                    <button class="copy-btn" data-target="ps-cmd">Copy</button>
+                </div>
+                <div class="install-command">
+                    <code id="sh-cmd">curl -fsSL https://raw.githubusercontent.com/silasnetwin/OpenKot/main/install.sh | bash</code>
+                    <button class="copy-btn" data-target="sh-cmd">Copy</button>
+                </div>
+                <a href="https://github.com/silasnetwin/OpenKot" class="btn primary">GitHub</a>
+                <a href="https://github.com/silasnetwin/OpenKot/releases/latest" class="btn">Download</a>
+            </div>
+        </div>
+        <div class="terminal-preview">
+            <pre>
+▸ ok
+▸ <span class="prompt">$</span> echo "Hello, openKot!"
+Hello, openKot!
+            </pre>
+        </div>
+    </header>
+
+    <section class="features">
+        <h2>Features</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Multi‑Projekt‑Tabs</h3>
+                <p>Verwalte mehrere Projekte gleichzeitig in eigenständigen Tabs.</p>
+            </div>
+            <div class="card">
+                <h3>3‑stufiger Zugriff</h3>
+                <p>Schnelles Wechseln zwischen Code‑Analyse, Refactoring und Ausführung.</p>
+            </div>
+            <div class="card">
+                <h3>Lokales Ollama + Cloud‑Provider</h3>
+                <p>Nutze lokale LLMs oder kostenlose Cloud‑Backends nahtlos.</p>
+            </div>
+            <div class="card">
+                <h3>Auto‑Rollback &amp; Checkpoints</h3>
+                <p>Schütze deine Arbeit – automatische Wiederherstellungspunkte.</p>
+            </div>
+            <div class="card">
+                <h3>Live‑Themes</h3>
+                <p>Ändere das Aussehen in Echtzeit, passend zu deinem Terminal.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="quickstart">
+        <h2>Schnellstart</h2>
+        <pre><code>ok
+Ctrl+P  ▸ Projekt öffnen
+Ctrl+K  ▸ Schnellkommando ausführen</code></pre>
+    </section>
+
+    <footer>
+        <p>© 2026 openKot – Alle Rechte vorbehalten.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

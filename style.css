@@ -1,0 +1,59 @@
+:root {
+    --bg: #0D0D0D;
+    --card: #16161A;
+    --text: #F5F5F5;
+    --amber-start: #A47148;
+    --amber-end: #FFD166;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+.hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 100vh;
+    padding: 2rem;
+    gap: 2rem;
+}
+
+.hero-content {
+    flex: 1;
+    min-width: 300px;
+}
+
+h1 {
+    font-size: 4rem;
+    background: linear-gradient(90deg, var(--amber-start), var(--amber-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+p {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.install-command {
+    display: flex;
+    align-items: center;
+    background: var(--card);
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    margin-bottom: 0.5rem;
+}
+
+code {
