@@ -1,75 +1,176 @@
-<!DOCTYPE html>
-<html lang="de">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>openKot – Terminal‑Coding‑Companion</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="openKot is the open AI coding agent for your terminal. Work with local Ollama models or cloud providers, inspect your codebase and ship changes with confidence.">
+  <title>openKot — Your AI. Your Terminal. Your Workflow.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <header class="hero">
-        <div class="hero-content">
-            <h1>openKot</h1>
-            <p>Dein extrem präziser Coding‑Agent im Terminal.</p>
-            <div class="install-section">
-                <div class="install-command">
-                    <code id="ps-cmd">powershell -Command "iwr https://raw.githubusercontent.com/silasnetwin/OpenKot/main/install.ps1 -OutFile install.ps1; ./install.ps1"</code>
-                    <button class="copy-btn" data-target="ps-cmd">Copy</button>
-                </div>
-                <div class="install-command">
-                    <code id="sh-cmd">curl -fsSL https://raw.githubusercontent.com/silasnetwin/OpenKot/main/install.sh | bash</code>
-                    <button class="copy-btn" data-target="sh-cmd">Copy</button>
-                </div>
-                <a href="https://github.com/silasnetwin/OpenKot" class="btn primary">GitHub</a>
-                <a href="https://github.com/silasnetwin/OpenKot/releases/latest" class="btn">Download</a>
-            </div>
-        </div>
-        <div class="terminal-preview">
-            <pre>
-▸ ok
-▸ <span class="prompt">$</span> echo "Hello, openKot!"
-Hello, openKot!
-            </pre>
-        </div>
-    </header>
+  <div class="page-glow page-glow--top" aria-hidden="true"></div>
+  <div class="page-glow page-glow--side" aria-hidden="true"></div>
 
-    <section class="features">
-        <h2>Features</h2>
-        <div class="cards">
-            <div class="card">
-                <h3>Multi‑Projekt‑Tabs</h3>
-                <p>Verwalte mehrere Projekte gleichzeitig in eigenständigen Tabs.</p>
-            </div>
-            <div class="card">
-                <h3>3‑stufiger Zugriff</h3>
-                <p>Schnelles Wechseln zwischen Code‑Analyse, Refactoring und Ausführung.</p>
-            </div>
-            <div class="card">
-                <h3>Lokales Ollama + Cloud‑Provider</h3>
-                <p>Nutze lokale LLMs oder kostenlose Cloud‑Backends nahtlos.</p>
-            </div>
-            <div class="card">
-                <h3>Auto‑Rollback &amp; Checkpoints</h3>
-                <p>Schütze deine Arbeit – automatische Wiederherstellungspunkte.</p>
-            </div>
-            <div class="card">
-                <h3>Live‑Themes</h3>
-                <p>Ändere das Aussehen in Echtzeit, passend zu deinem Terminal.</p>
-            </div>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="openKot home">
+        <span class="brand-mark" aria-hidden="true"><span>o</span><i></i></span>
+        <span>open<span class="brand-light">Kot</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="https://github.com/silasnetwin/OpenKot" target="_blank" rel="noreferrer">GitHub <span class="external-mark">↗</span></a>
+        <a class="nav-cta" href="https://github.com/silasnetwin/OpenKot#quickstart">Get started <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> OPEN-SOURCE AI CODING AGENT</div>
+        <h1>Your AI.<br>Your Terminal.<br><span class="gradient-text">Your Workflow.</span></h1>
+        <p class="hero-description">A flexible AI agent built for the way developers work. Understand your codebase, make changes and run commands — with the freedom to choose local or cloud models.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/silasnetwin/OpenKot#quickstart">Get started <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#features">Explore features <span aria-hidden="true">↓</span></a>
         </div>
+        <div class="hero-meta">
+          <span><span class="meta-icon">⌘</span> Runs in your terminal</span>
+          <span><span class="meta-icon">◇</span> Local or cloud</span>
+          <span><span class="meta-icon">⌁</span> Open source</span>
+        </div>
+      </div>
+
+      <div class="terminal-wrap" aria-label="Illustrative openKot terminal session">
+        <div class="terminal-halo" aria-hidden="true"></div>
+        <div class="terminal-window">
+          <div class="terminal-titlebar">
+            <div class="window-controls"><i></i><i></i><i></i></div>
+            <span class="terminal-tab"><span class="terminal-tab-dot"></span> openKot — workspace</span>
+            <span class="terminal-status">● connected</span>
+          </div>
+          <div class="terminal-body">
+            <div class="terminal-line terminal-muted">openKot <span>·</span> interactive agent</div>
+            <div class="terminal-line terminal-command"><b>›</b> ok</div>
+            <div class="terminal-welcome">
+              <div class="terminal-logo">open<span>Kot</span></div>
+              <div class="terminal-subtitle">Ready when you are.</div>
+            </div>
+            <div class="terminal-divider"></div>
+            <div class="terminal-line terminal-muted">MODEL <span class="terminal-value">qwen2.5-coder · Ollama</span></div>
+            <div class="terminal-line terminal-muted">MODE  <span class="terminal-value">Build</span> <span class="terminal-separator">/</span> <span class="terminal-value">Auto</span></div>
+            <div class="terminal-task">
+              <div class="task-heading"><span class="task-check">✓</span> Project context loaded</div>
+              <div class="task-detail">Indexed 128 files · Git status clean</div>
+              <div class="task-heading task-next"><span class="task-arrow">↳</span> Ready to build something.</div>
+            </div>
+            <div class="terminal-input"><span>›</span> Add authentication to my app<span class="cursor"></span></div>
+            <div class="terminal-footer"><span>↵ send</span><span>@ attach file</span><span>/ commands</span><span class="terminal-footer-right">LOCAL SESSION</span></div>
+          </div>
+        </div>
+        <div class="float-chip chip-top"><span class="chip-pulse"></span> Local-first, cloud-ready</div>
+        <div class="float-chip chip-bottom"><span class="chip-symbol">⌁</span> Built for real codebases</div>
+      </div>
+      <div class="hero-scroll"><span></span> SCROLL TO EXPLORE</div>
     </section>
 
-    <section class="quickstart">
-        <h2>Schnellstart</h2>
-        <pre><code>ok
-Ctrl+P  ▸ Projekt öffnen
-Ctrl+K  ▸ Schnellkommando ausführen</code></pre>
+    <section class="trust-strip">
+      <div class="container trust-inner">
+        <span class="trust-label">ONE AGENT. YOUR CHOICE.</span>
+        <div class="provider-list"><span>OLLAMA</span><i></i><span>OPENAI</span><i></i><span>ANTHROPIC</span><i></i><span>GOOGLE</span><i></i><span>OPENROUTER</span><i></i><span>OPENCODE</span></div>
+      </div>
     </section>
 
-    <footer>
-        <p>© 2026 openKot – Alle Rechte vorbehalten.</p>
-    </footer>
+    <section class="features-section section container" id="features">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> BUILT AROUND YOUR FLOW</div>
+          <h2>More than autocomplete.<br><span class="muted-heading">An agent that gets things done.</span></h2>
+        </div>
+        <p>From the first question to the final verification, openKot brings the tools and context of a real development workflow into one focused terminal experience.</p>
+      </div>
 
-    <script src="script.js"></script>
+      <div class="feature-grid">
+        <article class="feature-card feature-card-large">
+          <div class="feature-topline"><span class="feature-index">01 / MODEL FREEDOM</span><span class="feature-icon icon-purple">◈</span></div>
+          <div class="feature-art local-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core-node">◎</div><span class="orbit-label orbit-label-a">OLLAMA</span><span class="orbit-label orbit-label-b">YOUR MACHINE</span></div>
+          <h3>Local AI. Your rules.</h3>
+          <p>Run models through Ollama on your own hardware. Keep your workflow close to home, without making a cloud account a requirement.</p>
+          <span class="feature-tag"><span></span> PRIVATE BY DESIGN</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-topline"><span class="feature-index">02 / CONNECT ANYWHERE</span><span class="feature-icon icon-blue">⌁</span></div>
+          <div class="provider-art" aria-hidden="true"><div class="provider-node node-main">AI</div><div class="provider-node node-a">O</div><div class="provider-node node-b">G</div><div class="provider-node node-c">A</div><div class="provider-node node-d">↗</div><div class="provider-lines"></div></div>
+          <h3>Cloud AI, your choice.</h3>
+          <p>Connect supported providers like OpenAI, Anthropic, Google, Groq, OpenRouter and OpenCode — or use a custom endpoint.</p>
+          <span class="feature-tag"><span></span> MODEL-AGNOSTIC</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-topline"><span class="feature-index">03 / FROM PLAN TO SHIP</span><span class="feature-icon icon-violet">⌘</span></div>
+          <div class="code-art" aria-hidden="true"><div><i>01</i><span class="code-purple">const</span> plan = <span class="code-blue">analyze</span>();</div><div><i>02</i><span class="code-purple">await</span> editFiles(plan);</div><div><i>03</i><span class="code-green">✓</span> verifyProject();</div><div><i>04</i><span class="code-comment">// ready for review</span></div></div>
+          <h3>Autonomous coding.</h3>
+          <p>Let the agent inspect files, plan changes, edit your project and run verification. Stay in control with configurable access modes and checkpoints.</p>
+          <span class="feature-tag"><span></span> PLAN · BUILD · VERIFY</span>
+        </article>
+
+        <article class="feature-card feature-card-wide">
+          <div class="feature-topline"><span class="feature-index">04 / YOUR DEV TOOLKIT</span><span class="feature-icon icon-cyan">⌗</span></div>
+          <div class="tools-art" aria-hidden="true"><span class="tool-pill">Git</span><span class="tool-pill">MCP</span><span class="tool-pill">Sessions</span><span class="tool-pill">Multi-tab</span><span class="tool-pill">Context</span><span class="tool-pill">Undo</span><span class="tool-pill">/commands</span></div>
+          <div class="wide-card-copy"><h3>Developer tools that work together.</h3><p>Project-aware context, multi-tab workspaces, Git insights, MCP integrations, session history and file checkpoints — all inside your terminal.</p></div>
+          <span class="feature-tag"><span></span> ONE FOCUSED WORKSPACE</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="workflow-section" id="how-it-works">
+      <div class="container workflow-inner">
+        <div class="workflow-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> SIMPLE TO START. POWERFUL TO USE.</div>
+          <h2>Your terminal.<br><span class="gradient-text">A whole lot smarter.</span></h2>
+          <p>Install openKot, choose the model that fits your task and start working in the project you already have.</p>
+          <a class="text-link" href="https://github.com/silasnetwin/OpenKot#quickstart">Read the quickstart <span>↗</span></a>
+        </div>
+        <div class="quickstart-card">
+          <div class="quickstart-head"><span>GET UP AND RUNNING</span><span class="quickstart-dot"></span></div>
+          <div class="quickstep"><span class="step-number">01</span><div><strong>Install openKot</strong><p>One command. No complicated setup.</p><div class="command-box"><code>npm install -g openkot</code><button class="copy-button" type="button" data-copy="npm install -g openkot" aria-label="Copy install command">Copy</button></div></div></div>
+          <div class="quickstep"><span class="step-number">02</span><div><strong>Launch your agent</strong><p>Start the interactive terminal workspace.</p><div class="command-box"><code>ok</code><button class="copy-button" type="button" data-copy="ok" aria-label="Copy launch command">Copy</button></div></div></div>
+          <div class="quickstep"><span class="step-number">03</span><div><strong>Build your way</strong><p>Connect a provider or start with a local model.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta container">
+      <div class="cta-orb" aria-hidden="true"></div>
+      <div class="eyebrow"><span class="status-dot"></span> YOUR WORKFLOW, UNLOCKED</div>
+      <h2>Make room for<br><span class="gradient-text">better building.</span></h2>
+      <p>Bring your models. Bring your code. Let’s get to work.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="https://github.com/silasnetwin/OpenKot#quickstart">Get started with openKot <span aria-hidden="true">↗</span></a>
+        <a class="button button-secondary" href="https://github.com/silasnetwin/OpenKot" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="cta-caption"><span>OPEN SOURCE</span><i></i><span>BUILT FOR DEVELOPERS</span><i></i><span>YOURS TO SHAPE</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#" aria-label="openKot home"><span class="brand-mark" aria-hidden="true"><span>o</span><i></i></span><span>open<span class="brand-light">Kot</span></span></a>
+      <span class="footer-note">Your AI. Your Terminal. Your Workflow.</span>
+      <div class="footer-links"><a href="https://github.com/silasnetwin/OpenKot">GitHub ↗</a><a href="https://github.com/silasnetwin/OpenKot/blob/main/LICENSE">MIT License</a></div>
+      <span class="copyright">© <span id="year">2026</span> openKot</span>
+    </div>
+  </footer>
 </body>
 </html>
